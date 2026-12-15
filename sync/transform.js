@@ -60,15 +60,6 @@ function buildSnapshotExport({
       balance: corpBal,
       as_of: asOf,
     });
-    holdings.push({
-      id: `hold-${clientId}-${corp.name.toLowerCase()}-main`,
-      client_id: clientId,
-      type: 'cash',
-      ref: `${corp.name} / Main`,
-      qty: 1,
-      value: corpBal,
-      as_of: asOf,
-    });
   }
 
   for (const sub of subAccounts || []) {
@@ -84,15 +75,6 @@ function buildSnapshotExport({
       kind: 'corp-sub',
       owner: 'client', // Always client-owned (FSA s.2(b)-(d), SPEC §3)
       balance: bal,
-      as_of: asOf,
-    });
-    holdings.push({
-      id: `hold-${clientId}-${slug}`,
-      client_id: clientId,
-      type: 'cash',
-      ref: `${corpName} / ${sub.name}`,
-      qty: 1,
-      value: bal,
       as_of: asOf,
     });
   }
@@ -116,15 +98,6 @@ function buildSnapshotExport({
       lien_max: Number(p.lien_max) || 0,
       tenant_id: p.tenant?.uuid || p.renter || null,
       managed: false,
-    });
-    holdings.push({
-      id: `hold-${clientId}-plot-${String(p.name).toLowerCase()}`,
-      client_id: clientId,
-      type: 'plot',
-      ref: p.name,
-      qty: 1,
-      value,
-      as_of: asOf,
     });
   }
 

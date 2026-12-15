@@ -122,6 +122,7 @@ test('transforms CityRP responses into SPEC §9 schema with owner="client"', () 
   assert.ok(snap.accounts.every((a) => a.owner === 'client'));
   assert.equal(snap.accounts[1].kind, 'corp-sub');
   assert.equal(snap.accounts[1].balance, 25000);
+  assert.equal(snap.holdings.length, 0, 'cash and plot items must not be duplicated into holdings');
   assert.equal(snap.plots[0].class, 'B');
   assert.equal(snap.plots[0].borough, 'Cypress Bay');
   assert.equal(snap.ledger_entries[0].date, '2026-12-14');
