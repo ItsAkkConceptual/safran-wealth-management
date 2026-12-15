@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWM Console</title>
+<meta name="claude:search" content="A private back-office console for a one-person wealth-management firm. The manager keeps client records, account balances, holdings, income tables, plots and tenants, estimates taxes, tracks compliance deadlines and generates contract, statement and invoice PDFs. Deep blue header band with white working panels and magenta highlights, like an office dashboard or CRM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--band:#0b1f4b;--bg:light-dark(#f4f5f8,#070f26);--panel:light-dark(#ffffff,#0f1c3d);--ink:light-dark(#111a2e,#e8ecf6);--mute:light-dark(#5a6478,#9aa6c2);--line:light-dark(#dde1ea,#24345c);--acc:#e0115f;--ok:light-dark(#0f7a43,#4fd08a);--warn:light-dark(#a35a00,#ffb547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+textarea{min-height:90px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mute{color:var(--mute)}.small{font-size:14px}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:13px;border:1px solid var(--line)}
+.tag.bad{border-color:var(--acc);color:var(--acc)}.tag.good{border-color:var(--ok);color:var(--ok)}.tag.warn{border-color:var(--warn);color:var(--warn)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff}
+header .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;padding-block:22px 14px}
+header h1{font-size:clamp(26px,3.4vw,38px);margin:0;color:#fff}
+header .sub{color:#c6d0ea;font-size:15px}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:0}
+nav a{flex:none;color:#dfe6f7;text-decoration:none;padding:12px 14px;border-radius:8px 8px 0 0;font-weight:500}
+nav a.on{background:var(--bg);color:var(--ink)}
+#status{font-size:14px;color:#c6d0ea}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div><h1>Safran Wealth Management</h1><div class="sub">Back office · private to you · nothing here can move client money</div></div>
+      <div id="status">Connecting to your saved data…</div>
+    </div>
+    <nav id="nav">
+      <a href="#dashboard">Dashboard</a><a href="#clients">Clients</a><a href="#property">Real estate</a><a href="#taxes">Taxes</a><a href="#documents">Documents</a><a href="#compliance">Compliance</a><a href="#settings">Settings</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding-block:24px 60px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-bottom:20px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kpi b{display:block;font:800 clamp(26px,3vw,34px)/1.1 "Red Hat Display",sans-serif}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.hot b{color:var(--acc)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0}
+.bar i{display:block;height:14px;border-radius:4px;background:var(--band)}
+:root[data-theme=dark] .bar i{background:#5d7bd1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i{background:#5d7bd1}}
+.bar i.acc{background:var(--acc)}
+.dl li{margin:6px 0}
+.links{display:flex;gap:6px;overflow-x:auto;margin:0 0 16px}.links a{flex:none;padding:8px 12px;border:1px solid var(--line);border-radius:99px;color:inherit;text-decoration:none;font-size:14px}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+</style>
+<main class="wrap" id="view"><div class="empty">Loading…</div></main>
+
+<style>
+#dlg{position:fixed;inset:0;background:rgba(5,12,30,.55);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto;z-index:10}
+#dlg.open{display:flex}
+#dlg .box{background:var(--panel);color:var(--ink);border-radius:14px;padding:22px;width:min(680px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.form label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.form label.wide{grid-column:1/-1}
+.form label.chk{display:flex;gap:8px;align-items:center;color:var(--ink)}.form label.chk input{width:22px;min-height:22px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--band);color:#fff;padding:12px 18px;border-radius:10px;display:none;z-index:20;max-width:90vw}
+</style>
+<div id="dlg" role="dialog" aria-modal="true"><div class="box" id="dlgbox"></div></div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="templates.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
