@@ -9,4 +9,9 @@ document.addEventListener('DOMContentLoaded', () => {
       toggle.setAttribute('aria-expanded', String(isOpen));
     });
   }
+
+  const pendingBanner = document.getElementById('pending-banner');
+  if (pendingBanner && new URLSearchParams(window.location.search).get('status') === 'pending') {
+    pendingBanner.style.display = 'block';
+  }
 });
