@@ -16,15 +16,16 @@ crons = ["0 */6 * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "swm-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "c17ceddf-31a9-42fc-8ed2-55923cda4f0d"
 
-[[durable_objects.bindings]]
-name = "INVOICE_WATCHER"
-class_name = "InvoiceWatcherDO"
-
-[[migrations]]
-tag = "v1"
-new_classes = ["InvoiceWatcherDO"]
+# Phase 2B (not active yet — uncomment when wiring live WebSocket listener):
+# [[durable_objects.bindings]]
+# name = "INVOICE_WATCHER"
+# class_name = "InvoiceWatcherDO"
+#
+# [[migrations]]
+# tag = "v1"
+# new_sqlite_classes = ["InvoiceWatcherDO"]
 
 # Secrets (NEVER put values here — set via `wrangler secret put`):
 # - CITYRP_APP_TOKEN      (owner's crp_... app token)
