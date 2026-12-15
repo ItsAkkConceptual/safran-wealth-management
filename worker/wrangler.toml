@@ -7,7 +7,7 @@ CITYRP_APP_ID = "44"
 CITYRP_REDIRECT_URI = "https://swm-cityrp-backend.swm-cityrp-worker.workers.dev/api/oauth/callback"
 PUBLIC_SITE_URL = "https://itsakkconceptual.github.io/safran-wealth-management"
 SAFRAN_CORP_NAME = "SafranWM"
-REQUESTED_SCOPES = "corp.player.info.get,corp.info.get,realty.player.info.get,realty.plot.info.get"
+REQUESTED_SCOPES = "corp.player.info.get,corp.info.get,corp.accounts.get,corp.account_transactions.get,corp.transactions.get,corp.stocks.get"
 
 # Run per-client read-only refresh every 6 hours (SPEC §11.2)
 [triggers]
