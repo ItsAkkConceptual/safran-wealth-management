@@ -4,7 +4,7 @@ compatibility_date = "2026-12-01"
 
 [vars]
 CITYRP_APP_ID = "1572093847784128562"
-CITYRP_REDIRECT_URI = "https://swm-cityrp-backend.<your-subdomain>.workers.dev/api/oauth/callback"
+CITYRP_REDIRECT_URI = "https://swm-cityrp-backend.swm-cityrp-worker.workers.dev/api/oauth/callback"
 PUBLIC_SITE_URL = "https://itsakkconceptual.github.io/safran-wealth-management"
 SAFRAN_CORP_NAME = "SafranWM"
 REQUESTED_SCOPES = "corp.player.info.get,corp.info.get,realty.player.info.get,realty.plot.info.get"
