@@ -1,0 +1,13 @@
+{
+  "name": "swm-cityrp-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read-only CityRP API sync script for Safran Wealth Management (GET-only allowlist, exports SPEC §9 JSON).",
+  "scripts": {
+    "sync": "node index.js",
+    "test": "node --test readonly.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
