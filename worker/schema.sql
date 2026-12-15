@@ -89,3 +89,12 @@ CREATE TABLE IF NOT EXISTS audit_log (
   action TEXT NOT NULL,
   detail TEXT
 );
+
+CREATE TABLE IF NOT EXISTS sync_errors (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  timestamp TEXT NOT NULL,
+  client_id TEXT NOT NULL,
+  endpoint TEXT NOT NULL,
+  http_status INTEGER NOT NULL,
+  message TEXT
+);

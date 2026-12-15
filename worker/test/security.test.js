@@ -9,6 +9,7 @@ import {
 } from '../src/security.js';
 import { buildAuthorizeUrl } from '../src/oauth.js';
 import { matchDepositToInvoice } from '../src/invoiceWatcher.js';
+import { filterOwnedCorps, classifySyncError } from '../src/index.js';
 
 test('refuses any non-.get OAuth scope before redirect or storage', () => {
   for (const bad of [
@@ -110,4 +111,20 @@ test('matches CorpDepositEvent on SafranWM to unpaid client invoice and ignores 
     event: { ...validEvent.event, corporation: { name: 'OtherCorp' } },
   };
   assert.equal(matchDepositToInvoice(otherCorpEvent, 'SafranWM', openInvoices), null);
+});
+
+test('filterOwnedCorps keeps only corporations owned by client UUID (excludes employers)', () => {
+  const corps = [
+    { name: 'ClientCorp', owner: 'aaaa-1111', balance: 50000 },
+    { name: 'EmployerCorp', owner: 'bbbb-2222', balance: 999999 },
+  ];
+  const owned = filterOwnedCorps(corps, 'AAAA-1111');
+  assert.equal(owned.length, 1);
+  assert.equal(owned[0].name, 'ClientCorp');
+});
+
+test('classifySyncError treats only 401 as revoked and 403 as scope_denied', () => {
+  assert.equal(classifySyncError(401), 'revoked');
+  assert.equal(classifySyncError(403), 'scope_denied');
+  assert.equal(classifySyncError(500), 'transient');
 });

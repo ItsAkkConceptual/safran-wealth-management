@@ -26,3 +26,6 @@ wrangler secret put OWNER_ADMIN_KEY       # Generate: node -e "console.log(requi
 2. Update `CITYRP_REDIRECT_URI` in `worker/wrangler.toml` to `<worker-url>/api/oauth/callback` and re-deploy.
 3. Open **CityRP Developer Dashboard → Applications → App `1572093847784128562`** and add `<worker-url>/api/oauth/callback` as the Redirect URI.
 4. Confirm the exact read-only `.get` scope names shown in the CityRP Application URL builder match `REQUESTED_SCOPES` in `wrangler.toml`.
+
+## 4. InvoiceWatcherDO Status (Not Active Yet)
+- `InvoiceWatcherDO` (`worker/src/invoiceWatcher.js`) is currently a **scaffolded stub (not active yet)** — no live WebSocket is connected yet, so invoices are still marked paid manually in the SWM Console until Phase 2B wires the read-only WebSocket listener.
