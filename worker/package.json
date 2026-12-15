@@ -1,0 +1,15 @@
+{
+  "name": "swm-cityrp-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker backend for Safran Wealth Management: read-only CityRP OAuth sign-up, scheduled sync, invoice watcher, and Console export (SPEC §11).",
+  "scripts": {
+    "test": "node --test test/security.test.js",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
