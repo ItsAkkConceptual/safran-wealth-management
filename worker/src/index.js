@@ -105,12 +105,27 @@ export default {
         return jsonResponse({ error: 'Invalid or expired OAuth state.' }, 400);
       }
 
-      const result = await exchangeOAuthCode({
-        clientSecret: code,
-        appId: env.CITYRP_APP_ID,
-        appToken: env.CITYRP_APP_TOKEN,
-        encryptionKeyB64: env.TOKEN_ENCRYPTION_KEY,
-      });
+      if (!env.CITYRP_APP_TOKEN || !env.TOKEN_ENCRYPTION_KEY) {
+        return jsonResponse(
+          { error: 'Worker secrets not fully configured (requires CITYRP_APP_TOKEN and TOKEN_ENCRYPTION_KEY).' },
+          503
+        );
+      }
+
+      let result;
+      try {
+        result = await exchangeOAuthCode({
+          clientSecret: code,
+          appId: env.CITYRP_APP_ID,
+          appToken: env.CITYRP_APP_TOKEN,
+          encryptionKeyB64: env.TOKEN_ENCRYPTION_KEY,
+        });
+      } catch (err) {
+        const msg = err?.name === 'ReadOnlyViolationError'
+          ? 'Refused non-read-only OAuth scopes (only .get scopes are permitted).'
+          : (err?.message || 'OAuth token exchange failed.');
+        return jsonResponse({ error: msg }, 400);
+      }
 
       let mcUsername = result.minecraft_uuid;
       try {
