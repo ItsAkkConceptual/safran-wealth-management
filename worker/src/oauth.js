@@ -9,11 +9,11 @@ import {
  * Builds the CityRP OAuth 2.0 consent URL after verifying all scopes are strictly `.get`.
  */
 export function buildAuthorizeUrl({ appId, redirectUri, scopes, state }) {
-  const safeScopes = assertReadOnlyScopes(scopes);
+  // Enforce strictly read-only `.get` scopes locally even though CityRP binds scopes to the app ID
+  assertReadOnlyScopes(scopes);
   const url = new URL('https://dashboard.cityrp.org/authorize');
   url.searchParams.set('app_id', String(appId));
   url.searchParams.set('redirect_uri', String(redirectUri));
-  url.searchParams.set('scopes', safeScopes.join(','));
   url.searchParams.set('state', String(state));
   return url.toString();
 }
