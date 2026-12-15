@@ -254,3 +254,58 @@ Money values are in in-game dollars as numbers. Dates are ISO `YYYY-MM-DD`.
 4. Your fee structure (for example 1% of assets per month, a flat fee, or per service).
 5. Host for the client portal: Supabase + Cloudflare/Vercel (free tiers) needs you
    to create the accounts. The public site can go on GitHub Pages now.
+
+---
+
+## 11. CityRP-powered onboarding and data (owner request, 2026-12-15 05:48)
+
+The owner wants to **lean into the CityRP API**: clients sign up with their CityRP
+account, and their data comes in automatically. Design:
+
+### 11.1 Sign up with CityRP (OAuth, read-only)
+1. The prospect clicks **"Sign up with CityRP"** on the website (`/apply`).
+2. They're sent to `https://dashboard.cityrp.org/authorize?app_id=<APP_ID>&redirect_uri=<CALLBACK>&scopes=<READ SCOPES>&state=<random>`.
+3. The callback (backend) checks `state`, then exchanges the code at
+   `POST https://api.cityrp.org/auth/token` (`grant_type=authorization_code`). This POST is
+   the login handshake only, not a data write.
+4. The backend now knows the player's **Minecraft UUID and username** (proof of
+   identity for KYC) and holds a `crpoa_…` token limited to **read scopes only**.
+5. It creates a **pending application** (name, UUID, corps, accounts, plots) and the
+   client fills in the Client Profile and Risk Questionnaire online.
+6. The owner reviews it, and only after MEA approval and signed agreements does the
+   client become Active.
+
+**Scopes:** request only `*.get` scopes (e.g. `corp.player.info.get`, `corp.info.get`,
+plus the plot/realty read scopes). The backend must **refuse to request or store any
+non-`.get` scope**, and the API client keeps the GET-only allowlist from `sync/`.
+
+### 11.2 Live data (read-only)
+- **Per-client refresh:** with each client's read token, the backend pulls their
+  corps, sub-accounts (e.g. `SWM-Managed`), transactions and plots on a schedule (e.g.
+  every 6 hours) using the same GET allowlist as `sync/client.js`.
+- **Fee payments, automatic:** the owner's own token opens the CityCorp WebSocket and
+  listens to events on **SafranWM's own corp** (`CorpDepositEvent`,
+  `CorpAccountDepositEvent`). A deposit that matches an open invoice marks it **paid**.
+  Listening only; nothing is sent.
+- **Client revokes access:** stop syncing, mark `oauth_read_access=false`, and keep
+  the last data with its "as of" date.
+
+### 11.3 Security
+- Tokens are **credentials**: store them encrypted at rest (key in a host secret,
+  never in the repo). Never log them, never send them to the browser.
+- The owner's `crp_…` token lives only in host secrets and `.env`.
+- Every write endpoint stays blocked in code. This is the owner's hard rule (no
+  moving client money). The only POST allowed is `/auth/token`.
+
+### 11.4 Hosting (proposal; owner creates the accounts)
+**Cloudflare:** Pages (public site + portal), Workers (OAuth callback, sync cron,
+WebSocket listener via a Durable Object), D1 (database), all on free tiers. One
+platform keeps the secrets in one place. The owner must (a) create a Cloudflare
+account and (b) set the app's redirect URI in the CityRP developer dashboard to the
+Worker's callback URL.
+
+### 11.5 How the Console gets the data
+The Claude-hosted Console cannot call other websites (its security policy blocks
+it), so for now the backend offers an **owner-only "Export for Console" JSON** and the
+owner clicks Import. **Phase 3:** move the Console's screens into an owner-only area
+of the portal so everything updates live.

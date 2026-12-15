@@ -201,7 +201,7 @@ V.client = id => {
   ${table("accounts", acc, [{l:"Corp", k:"corp_name"},{l:"Account", k:"account_name"},{l:"Kind", k:"kind"},{l:"Balance", n:1, f: a => $$(a.balance)},{l:"As of", f: a => fmtD(a.as_of)}], {empty: "No accounts recorded."})}
   ${hol.length ? "<h3 style='margin-top:16px'>Other holdings</h3>" + table("holdings", hol, [{l:"Type", k:"type"},{l:"What", k:"ref"},{l:"Qty", n:1, k:"qty"},{l:"Value", n:1, f: x => $$(x.value)},{l:"As of", f: x => fmtD(x.as_of)}]) : ""}</section>
   <section class="panel" id="c_led"><div class="row" style="justify-content:space-between"><h2>Income and expenses</h2><button data-new="ledger" data-client="${h(id)}">Add entry</button></div>
-  <div style="margin:10px 0 16px">${m.map(x => `<div class="bar"><span>${h(x.ym)}</span><span><i style="width:${(x.inc / mx * 100).toFixed(1)}%"></i><i class="acc" style="width:${(x.exp / mx * 100).toFixed(1)}%;margin-top:3px"></i></span><span class="small">${$$(x.inc)} in · ${$$(x.exp)} out</span></div>`).join("")}<div class="small mute">Navy: income · magenta: expenses</div></div>
+  <div style="margin:10px 0 16px">${m.map(x => `<div class="bar"><span>${h(x.ym)}</span><span><i style="width:${(x.inc / mx * 100).toFixed(1)}%"></i><i class="acc" style="width:${(x.exp / mx * 100).toFixed(1)}%;margin-top:3px"></i></span><span class="small">${$$(x.inc)} in · ${$$(x.exp)} out</span></div>`).join("")}<div class="small mute">Blue: income · coral: expenses</div></div>
   ${table("ledger", led.slice(0, 60), [{l:"Date", f: l => fmtD(l.date)},{l:"Category", k:"category"},{l:"Description", k:"description"},{l:"In", n:1, f: l => l.type === "income" ? $$2(l.amount) : ""},{l:"Out", n:1, f: l => l.type !== "income" ? $$2(l.amount) : ""}], {empty: "No entries yet."})}</section>
   <section class="panel" id="c_pl"><div class="row" style="justify-content:space-between"><h2>Plots and tenants</h2><div class="row"><button data-new="plots" data-client="${h(id)}">Add plot</button><button data-new="tenants" data-client="${h(id)}">Add tenant</button></div></div>
   ${table("plots", pl, [{l:"Plot", f: p => `${h(p.name || p.plot_id)}<div class="small mute">${h(p.plot_id)} · ${h(p.borough || "")}</div>`},{l:"Class", k:"class"},{l:"Area", n:1, k:"area"},{l:"Value", n:1, f: p => $$(p.value)},{l:"Flags", f: p => `${p.managed ? '<span class="tag good">managed</span> ' : ""}${p.lien ? '<span class="tag warn">lien</span> ' : ""}${p.upkeep_late ? '<span class="tag bad">upkeep overdue</span>' : ""}${p.held_by === "safran" ? '<span class="tag">firm title</span>' : ""}`}], {empty: "No plots recorded."})}
@@ -326,9 +326,9 @@ async function saveFile(filename, blob){
 }
 function newPdf(title, subtitle){
   const {jsPDF} = window.jspdf; const doc = new jsPDF({unit: "pt", format: "letter"}); const W = doc.internal.pageSize.getWidth();
-  doc.setFillColor(11, 31, 75); doc.rect(0, 0, W, 64, "F"); doc.setTextColor(255); doc.setFont("helvetica", "bold"); doc.setFontSize(15); doc.text(firm(), 54, 30);
-  doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.text(`${S.settings.owner ? "Managing Director: " + S.settings.owner + "  ·  " : ""}${S.settings.discord ? "Discord " + S.settings.discord : ""}`, 54, 46);
-  doc.setTextColor(17, 26, 46); doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.text(pt(title), 54, 100);
+  doc.setFillColor(13, 16, 20); doc.rect(0, 0, W, 64, "F"); doc.setDrawColor(143, 176, 212); doc.setLineWidth(1.5); doc.line(0, 64, W, 64); doc.setTextColor(236, 231, 222); doc.setFont("helvetica", "bold"); doc.setFontSize(15); doc.text(firm(), 54, 30);
+  doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(152, 161, 172); doc.text(`${S.settings.owner ? "Managing Director: " + S.settings.owner + "  ·  " : ""}${S.settings.discord ? "Discord " + S.settings.discord : ""}`, 54, 46);
+  doc.setTextColor(17, 26, 46); doc.setFont("times", "bold"); doc.setFontSize(21); doc.text(pt(title), 54, 102);
   doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(90, 100, 120); if (subtitle) doc.text(pt(subtitle), 54, 116);
   doc.__y = 140; return doc;
 }
@@ -337,7 +337,7 @@ function para(doc, head, text){
   const lines = doc.splitTextToSize(pt(text), mw); head = head ? pt(head) : head;
   const need = (head ? 16 : 0) + lines.length * 13.5 + 8;
   if (doc.__y + Math.min(need, 80) > H - 60) { doc.addPage(); doc.__y = 60; }
-  if (head) { doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(11, 31, 75); doc.text(head, 54, doc.__y); doc.__y += 15; }
+  if (head) { doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(13, 16, 20); doc.text(head, 54, doc.__y); doc.__y += 15; }
   doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(17, 26, 46);
   for (const ln of lines) { if (doc.__y > H - 60) { doc.addPage(); doc.__y = 60; } doc.text(ln, 54, doc.__y); doc.__y += 13.5; }
   doc.__y += 8;
@@ -366,7 +366,7 @@ const PDFS = {
     const doc = newPdf("Client Statement", `${c.display_name || c.mc_username} · prepared ${fmtD(today())}`);
     para(doc, null, `This statement shows what ${firm()} has on record for you. Your money stays in accounts you own; ${firm()} never holds or moves it. Figures are as of the dates shown.`);
     const acc = by("accounts", a => a.client_id === id), hol = by("holdings", x => x.client_id === id), pl = by("plots", p => p.client_id === id), ten = by("tenants", t => t.client_id === id && activeTen(t));
-    const at = (head, body) => { doc.autoTable({startY: doc.__y, head: [head.map(pt)], body: body.map(r => r.map(pt)), margin: {left: 54, right: 54}, styles: {fontSize: 9}, headStyles: {fillColor: [11,31,75]}}); doc.__y = doc.lastAutoTable.finalY + 18; };
+    const at = (head, body) => { doc.autoTable({startY: doc.__y, head: [head.map(pt)], body: body.map(r => r.map(pt)), margin: {left: 54, right: 54}, styles: {fontSize: 9}, headStyles: {fillColor: [27,33,42], textColor: [236,231,222]}}); doc.__y = doc.lastAutoTable.finalY + 18; };
     if (acc.length) { para(doc, "Accounts (owned by you)", ""); at(["Corp", "Account", "Balance", "As of"], acc.map(a => [a.corp_name || "", a.account_name || "", $$2(a.balance), fmtD(a.as_of)])); }
     if (hol.length) { para(doc, "Other holdings", ""); at(["What", "Qty", "Value", "As of"], hol.map(x => [x.ref || x.type, String(x.qty ?? ""), $$2(x.value), fmtD(x.as_of)])); }
     if (pl.length) { para(doc, "Plots", ""); at(["Plot", "Class", "Value", "Tenant"], pl.map(p => [p.name || p.plot_id || "", p.class || "", $$2(p.value), ten.find(t => t.plot_id === p.id)?.mc_username || "-"])); }
@@ -381,7 +381,7 @@ const PDFS = {
     const i = S.invoices.find(x => x.id === id); if (!i) return; const c = S.clients.find(x => x.id === i.client_id) || {};
     const doc = newPdf("Invoice", `Invoice ${i.id.toUpperCase()} · issued ${fmtD(i.issued)}`);
     para(doc, "Billed to", `${c.display_name || ""} (${c.mc_username || ""})`);
-    doc.autoTable({startY: doc.__y, head: [["Period", "Description", "Amount"]], body: [[pt(i.period || ""), pt(i.description || "Wealth-management services"), $$2(i.amount)]], margin: {left: 54, right: 54}, headStyles: {fillColor: [11,31,75]}}); doc.__y = doc.lastAutoTable.finalY + 18;
+    doc.autoTable({startY: doc.__y, head: [["Period", "Description", "Amount"]], body: [[pt(i.period || ""), pt(i.description || "Wealth-management services"), $$2(i.amount)]], margin: {left: 54, right: 54}, headStyles: {fillColor: [27,33,42], textColor: [236,231,222]}}); doc.__y = doc.lastAutoTable.finalY + 18;
     para(doc, "Total due", $$2(i.amount));
     para(doc, "How to pay", `Please pay ${S.settings.ingame || "the firm's in-game company"} within 7 days. You make the payment yourself; ${firm()} never takes payment from your accounts. Fees are as set out in your Fee Schedule.`);
     await saveFile(`Invoice - ${c.mc_username || "client"} - ${i.issued || today()}.pdf`, finish(doc));
@@ -390,7 +390,7 @@ const PDFS = {
     const m = $("#mr_m").value; if (!m) return; const L = by("ledger", l => l.client_id === FIRM_ID && (l.date || "").startsWith(m));
     const inc = L.filter(l => l.type === "income").reduce((s, l) => s + num(l.amount), 0), exp = L.filter(l => l.type !== "income").reduce((s, l) => s + num(l.amount), 0);
     const doc = newPdf("Monthly Financial Report", `${firm()} · ${m} · Business Act section 20`);
-    const at = (head, body) => { doc.autoTable({startY: doc.__y, head: [head.map(pt)], body: body.map(r => r.map(pt)), margin: {left: 54, right: 54}, headStyles: {fillColor: [11,31,75]}}); doc.__y = doc.lastAutoTable.finalY + 18; };
+    const at = (head, body) => { doc.autoTable({startY: doc.__y, head: [head.map(pt)], body: body.map(r => r.map(pt)), margin: {left: 54, right: 54}, headStyles: {fillColor: [27,33,42], textColor: [236,231,222]}}); doc.__y = doc.lastAutoTable.finalY + 18; };
     para(doc, "Results for the month", ""); at(["Item", "Amount"], [["Income", $$2(inc)], ["Expenses", $$2(exp)], [inc - exp >= 0 ? "Profit" : "Loss", $$2(Math.abs(inc - exp))]]);
     para(doc, "Position at month end", ""); at(["Item", "Amount"], [["Total assets", $$2($("#mr_a").value)], ["Total liabilities", $$2($("#mr_l").value)], ["Net assets", $$2(num($("#mr_a").value) - num($("#mr_l").value))]]);
     if (L.length) { para(doc, "Entries", ""); at(["Date", "Category", "Description", "Amount"], L.map(l => [l.date, l.category || "", l.description || "", (l.type === "income" ? "+" : "-") + $$2(l.amount)])); }

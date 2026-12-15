@@ -18,10 +18,10 @@ from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table,
 # OWNER DETAILS: replace the bracketed values, then rebuild.
 # ---------------------------------------------------------------------------
 OWNER = {
-    "mc": "[YOUR MINECRAFT USERNAME]",
-    "discord": "[YOUR DISCORD USERNAME]",
+    "mc": "Robidemon2",
+    "discord": "",
     "legal_name": "[YOUR REGISTERED LEGAL NAME, IF ANY]",
-    "starting_cash": None,          # e.g. 5000  (cash you will pay into the company)
+    "starting_cash": 10000,         # cash the founder pays into the company
     "ingame_company_exists": False, # True if an in-game company already exists
     "ingame_company_name": "SafranWM",
     "second_name": "Safran Wealth Advisors Ltd",
@@ -65,7 +65,7 @@ def fill_form():
         "manager_1_1": o["mc"], "manager_1_2": "Sole manager; compliance officer",
         "directors": "None. Company is below $500,000 in size (Business Act s.10(a)); sole shareholder.",
         "notice_contact": o["mc"],
-        "notice_channel": f"Discord: {o['discord']}",
+        "notice_channel": (f"Discord: {o['discord']}; " if o['discord'] else "") + f"in-game /mail to {o['mc']}",
         "asset_1_1": "Cash paid in by founder (company balance)", "asset_1_2": money(cash),
         "asset_1_4": "Amount transferred in game at formation",
         "asset_2_1": "Templates and website (no market value)", "asset_2_2": "0",
@@ -234,7 +234,7 @@ def nonbank():
                    ["Legal status", "Registered limited company (application under Business Act s.6 filed together with this one; registration to take effect on incorporation)"],
                    ["Owners", f"{o['mc']}: 100% of shares and voting power"],
                    ["Management", f"{o['mc']}: Chief Executive Officer, Managing Director and compliance officer"],
-                   ["Contact for notices", f"{o['mc']} · Discord {o['discord']}"],
+                   ["Contact for notices", f"{o['mc']} · in-game /mail" + (f" · Discord {o['discord']}" if o['discord'] else "")],
                    ["Where products are offered (FSA s.11(d))", "Company Discord server and website [LINK WHEN LIVE]"]]),
         ("h", "2. Proposed services"),
         ("ul", ["Wealth-management and financial-planning advice to individuals and businesses.",
@@ -308,11 +308,11 @@ def disclosures():
 # ---------------------------------------------------------------------------
 def checklist():
     o = OWNER
-    missing = [k for k in ("mc", "discord") if o[k].startswith("[")]
+    missing = [k for k in ("mc",) if o[k].startswith("[")]
     build("SWM_Filing_Checklist.pdf", "MEA Filing Checklist", f"{COMPANY} · prepared {o['date']}", [
         ("h", "Fill in before filing (marked in red in every document)"),
         ("ul", [f"Your Minecraft username {'(still missing)' if 'mc' in missing else '(done)'}",
-                f"Your Discord username {'(still missing)' if 'discord' in missing else '(done)'}",
+                f"Discord username (optional; notices go by in-game /mail) {'(added)' if o['discord'] else '(not given)'}",
                 f"Starting cash you will pay into the company: {'(still missing)' if o['starting_cash'] is None else '$'+money(o['starting_cash'])}",
                 "Whether an in-game company already exists (Part 2 of the form)",
                 "Date and time of the $1,000 fee payment, and the screenshot file name",
