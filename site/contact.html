@@ -8,16 +8,23 @@
 </head>
 <body>
   <div class="status-bar">
-    <strong>Registration Status:</strong> Registration with the Ministry of Economic Affairs pending — not yet accepting clients.
+    <span class="status-dot" aria-hidden="true"></span>
+    <span><strong>Registration Status:</strong> Registration with the Ministry of Economic Affairs pending — not yet accepting clients.</span>
   </div>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark">SW</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="3" y="3" width="26" height="26" rx="4" stroke-opacity="0.35"/>
+            <path d="M9 11.5C9 9.8 10.6 9 12.2 9c1.5 0 2.6.6 3.1 1.5M9 20.5c.6 1 1.7 1.5 3.1 1.5 1.7 0 3.2-.9 3.2-2.6 0-1.6-1.3-2.2-3.2-2.8-1.9-.6-3.1-1.3-3.1-2.8" stroke="#ece7de" stroke-width="1.35" stroke-linecap="round"/>
+            <path d="M17.5 9.5L19.4 22l2.1-8.5 2.1 8.5 1.9-12.5" stroke="#8fb0d4" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
         <span>
           <span class="brand-name">Safran Wealth Management</span>
-          <span class="brand-sub">Azalea Isles</span>
+          <span class="brand-sub">Azalea Isles · Private Advisory</span>
         </span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
@@ -29,12 +36,14 @@
         <li><a href="complaints.html">Complaints</a></li>
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li><a class="nav-portal-btn" href="https://swm-cityrp-backend.swm-cityrp-worker.workers.dev/portal/">Client Portal →</a></li>
       </ul>
     </div>
   </header>
 
   <section class="page-header">
     <div class="container">
+      <p class="page-eyebrow">Direct Channels</p>
       <h1>Contact</h1>
       <p>How to reach Safran Wealth Management in the Azalea Isles.</p>
     </div>
@@ -43,19 +52,27 @@
   <main>
     <div class="container">
       <div class="custody-callout-light">
-        <strong>Registration with the Ministry of Economic Affairs is currently pending.</strong> We are not yet
-        onboarding clients. Once registration is approved, onboarding inquiries will open through the channels below.
-        See our <a href="apply.html">How to Enquire</a> page for the Discord-only onboarding steps (no online data collection).
+        <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 8v5M12 16h.01"/>
+        </svg>
+        <div>
+          <strong>Registration with the Ministry of Economic Affairs is currently pending.</strong> We are not yet
+          onboarding clients. Once registration is approved, onboarding inquiries will open through the channels below.
+          See our <a href="apply.html">How to Enquire</a> page for the Discord-only onboarding steps (no online data collection).
+        </div>
       </div>
 
-      <section class="grid-2">
-        <article class="card card-accent">
-          <h3>Discord</h3>
-          <p>Official Discord channel / contact:</p>
+      <section class="grid-2 reveal">
+        <article class="card card-accent card-interactive">
+          <span class="step-num">Discord</span>
+          <h3>Official Discord Contact</h3>
+          <p>Reach our advisory desk on Discord:</p>
           <p><strong>[OWNER: add Discord invite link or handle]</strong></p>
         </article>
-        <article class="card card-accent">
-          <h3>In Game (CityRP)</h3>
+        <article class="card card-accent card-interactive">
+          <span class="step-num">In Game · CityRP</span>
+          <h3>Direct In-Game Mail</h3>
           <p>Contact the founder directly on <code>play.cityrp.org</code> (in-game <code>/mail</code>):</p>
           <p><strong>Robidemon2</strong></p>
         </article>
@@ -65,8 +82,38 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom" style="border-top:none;padding-top:0;">
-        Safran Wealth Management Ltd · Registration with the Ministry of Economic Affairs pending. We are not a bank and do not accept deposits.
+      <div class="footer-grid">
+        <div>
+          <h4>Safran Wealth Management Ltd</h4>
+          <p>Independent wealth management, tax planning, and property advisory in the Azalea Isles. We never hold client funds.</p>
+        </div>
+        <div>
+          <h4>Advisory</h4>
+          <ul>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="custody.html">How Custody Works</a></li>
+            <li><a href="fees.html">Fees &amp; Disclosures</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Governance</h4>
+          <ul>
+            <li><a href="complaints.html">Complaints Procedure</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="apply.html">How to Enquire</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Access</h4>
+          <ul>
+            <li><a href="https://swm-cityrp-backend.swm-cityrp-worker.workers.dev/portal/">Client Portal</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Registration with the Ministry of Economic Affairs pending. We are not a bank and do not accept deposits.</span>
+        <span>Azalea Isles · Non-Custodial Wealth Advisory</span>
       </div>
     </div>
   </footer>

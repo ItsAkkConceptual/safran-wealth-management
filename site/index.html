@@ -3,22 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Safran Wealth Management — Azalea Isles</title>
+  <title>Safran Wealth Management — Independent Wealth Advisory · Azalea Isles</title>
   <meta name="description" content="Independent wealth management, tax planning, and property management advice on the Azalea Isles. We never hold your money." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="status-bar">
-    <strong>Registration Status:</strong> Registration with the Ministry of Economic Affairs pending — not yet accepting clients.
+    <span class="status-dot" aria-hidden="true"></span>
+    <span><strong>Registration Status:</strong> Registration with the Ministry of Economic Affairs pending — not yet accepting clients.</span>
   </div>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark">SW</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="3" y="3" width="26" height="26" rx="4" stroke-opacity="0.35"/>
+            <path d="M9 11.5C9 9.8 10.6 9 12.2 9c1.5 0 2.6.6 3.1 1.5M9 20.5c.6 1 1.7 1.5 3.1 1.5 1.7 0 3.2-.9 3.2-2.6 0-1.6-1.3-2.2-3.2-2.8-1.9-.6-3.1-1.3-3.1-2.8" stroke="#ece7de" stroke-width="1.35" stroke-linecap="round"/>
+            <path d="M17.5 9.5L19.4 22l2.1-8.5 2.1 8.5 1.9-12.5" stroke="#8fb0d4" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
         <span>
           <span class="brand-name">Safran Wealth Management</span>
-          <span class="brand-sub">Azalea Isles</span>
+          <span class="brand-sub">Azalea Isles · Private Advisory</span>
         </span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
@@ -30,53 +37,228 @@
         <li><a href="complaints.html">Complaints</a></li>
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="contact.html">Contact</a></li>
+        <li><a class="nav-portal-btn" href="https://swm-cityrp-backend.swm-cityrp-worker.workers.dev/portal/">Client Portal →</a></li>
       </ul>
     </div>
   </header>
 
   <section class="hero">
     <div class="container">
-      <p class="hero-eyebrow">Independent Wealth Management · Azalea Isles</p>
-      <h1>Structured wealth, tax, and property management — while your assets stay in your hands.</h1>
-      <p class="hero-lead">
-        Safran Wealth Management provides clear financial reporting, tax planning, income tracking, and property
-        management advice for citizens and companies across the Azalea Isles.
-      </p>
-      <div class="custody-callout">
-        <strong>We never hold your money.</strong> Your funds stay in an account you own; we only get read-only access,
-        which you can remove at any time.
-      </div>
-      <div class="cta-row">
-        <a class="btn btn-gold" href="custody.html">How Custody Works</a>
-        <a class="btn btn-outline-light" href="services.html">Explore Services</a>
+      <div class="hero-grid">
+        <div>
+          <p class="hero-eyebrow">Independent Wealth Management · Azalea Isles</p>
+          <h1>Structured wealth, tax, and property advisory — <em class="editorial">while your assets stay in your hands.</em></h1>
+          <p class="hero-lead">
+            Safran Wealth Management delivers consolidated financial reporting, Taxation Act planning, income tracking,
+            and property administration for citizens and corporations across the Azalea Isles.
+          </p>
+
+          <div class="custody-callout">
+            <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+            <div>
+              <strong>We never hold your money.</strong> Your funds stay in an account you own; we only get read-only access,
+              which you can remove at any time.
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://swm-cityrp-backend.swm-cityrp-worker.workers.dev/portal/">Client Portal</a>
+            <a class="btn btn-secondary" href="custody.html">How Custody Works</a>
+            <a class="btn btn-secondary" href="services.html">Explore Services</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <div class="hero-metric-val">0% Custody Held</div>
+              <div class="hero-metric-label">Funds remain in your own account</div>
+            </div>
+            <div>
+              <div class="hero-metric-val">Read-Only <code>.get</code></div>
+              <div class="hero-metric-label">Revocable CityRP OAuth scopes</div>
+            </div>
+            <div>
+              <div class="hero-metric-val">FSA &amp; MCA Aligned</div>
+              <div class="hero-metric-label">Plain-language written disclosures</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-showcase" aria-label="Illustrative Client Portal Architecture">
+          <div class="showcase-art">
+            <img src="assets/hero-editorial.jpg" alt="Architectural glass view overlooking a dusk coastal financial district" />
+            <div class="showcase-art-overlay">
+              <span class="showcase-tag">Client Architecture</span>
+              <div class="showcase-title">Non-Custodial Reporting Suite</div>
+            </div>
+          </div>
+          <div class="showcase-body">
+            <div class="showcase-row">
+              <div>
+                <div class="showcase-row-title">Owned Corp Sub-Accounts</div>
+                <div class="showcase-row-sub">Consolidated balances &amp; transaction ledger</div>
+              </div>
+              <span class="pill-readonly">Read-Only</span>
+            </div>
+            <div class="showcase-row">
+              <div>
+                <div class="showcase-row-title">Taxation Act Planner</div>
+                <div class="showcase-row-sub">Weekly balance, property &amp; sales estimates</div>
+              </div>
+              <span class="pill-accent">Advisory</span>
+            </div>
+            <div class="showcase-row">
+              <div>
+                <div class="showcase-row-title">Property &amp; Tenancy Ledger</div>
+                <div class="showcase-row-sub">Title stays in your name; rent &amp; notices tracked</div>
+              </div>
+              <span class="pill-accent">Client-Owned</span>
+            </div>
+            <div class="showcase-row">
+              <div>
+                <div class="showcase-row-title">Direct Fee Invoicing</div>
+                <div class="showcase-row-sub">No auto-debit; zero transfer authority</div>
+              </div>
+              <span class="pill-readonly">Verified</span>
+            </div>
+            <div class="showcase-footnote">
+              <span>Illustrative layout · No client data</span>
+              <span>As-of dated statements</span>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
   <main>
     <div class="container">
-      <section>
-        <h2 class="section-title">What We Do</h2>
-        <p class="section-sub">
-          Practical advisory and administration designed around Azalea Isles financial, tax, and property law.
-        </p>
+      <section class="reveal">
+        <div class="section-header">
+          <p class="section-eyebrow">Practice Areas</p>
+          <h2 class="section-title">What We Do</h2>
+          <p class="section-sub">
+            Institutional reporting, planning, and administration designed specifically around Azalea Isles financial,
+            taxation, and property law.
+          </p>
+        </div>
         <div class="grid-3">
-          <article class="card card-accent">
+          <article class="card card-accent card-interactive">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 19h16M7 15v-4M12 15V7M17 15v-6"/>
+              </svg>
+            </div>
             <h3>Wealth &amp; Income Reporting</h3>
-            <p>Consolidated statements covering cash in your own accounts, equity holdings, property values, and monthly income and expenses.</p>
+            <p>Consolidated, as-of dated statements covering cash in your own accounts, equity holdings, property values, and monthly income and expenses.</p>
           </article>
-          <article class="card card-accent">
+          <article class="card card-accent card-interactive">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="5" y="3" width="14" height="18" rx="2"/>
+                <path d="M9 8h6M9 12h6M9 16h4"/>
+              </svg>
+            </div>
             <h3>Tax &amp; Compliance Planning</h3>
-            <p>Clear estimates for weekly balance taxes, property taxation, sales tax, and sub-account transaction costs so you can plan ahead.</p>
+            <p>Clear planning estimates for weekly balance taxes, property taxation, sales tax, and sub-account transaction costs so you can plan ahead with confidence.</p>
           </article>
-          <article class="card card-accent">
+          <article class="card card-accent card-interactive">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 20h16M6 20V8l6-4 6 4v12M10 20v-5h4v5"/>
+              </svg>
+            </div>
             <h3>Property &amp; Tenant Management</h3>
-            <p>Your plots remain in your name. We assist with lease documentation, rent tracking, posted rules, and Rental Regulations Act notices.</p>
+            <p>Your plots remain titled in your own name. We assist with lease documentation, rent tracking, posted rules, and Rental Regulations Act notices.</p>
           </article>
         </div>
       </section>
 
-      <section>
+      <section class="reveal">
+        <div class="flow-panel">
+          <div class="section-header" style="margin-bottom:0;">
+            <p class="section-eyebrow">Non-Custodial Architecture</p>
+            <h2 class="section-title">How Your Assets Stay Protected</h2>
+            <p class="section-sub">
+              Every engagement is built around client-owned custody. Safran Wealth Management has zero technical or
+              contractual ability to withdraw, transfer, or spend your funds.
+            </p>
+          </div>
+          <div class="flow-grid">
+            <div class="flow-node">
+              <div>
+                <span class="step-num">01 · Client Account</span>
+                <h3>Owned Exclusively by You</h3>
+                <p>Funds stay inside an in-game corporation and sub-account you own (such as <code>SWM-Managed</code>). Plots stay titled in your name.</p>
+              </div>
+            </div>
+            <div class="flow-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+              <span>Read-Only<br/><code>.get</code> OAuth</span>
+            </div>
+            <div class="flow-node flow-node-highlight">
+              <div>
+                <span class="step-num">02 · Safran Advisory</span>
+                <h3>Analysis &amp; Reporting</h3>
+                <p>We read balances, transactions, and holdings to produce statements, tax estimates, and written recommendations — revocable at any time.</p>
+              </div>
+            </div>
+            <div class="flow-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+              <span>Written<br/>Advice</span>
+            </div>
+            <div class="flow-node">
+              <div>
+                <span class="step-num">03 · Execution</span>
+                <h3>You Approve &amp; Act</h3>
+                <p>You execute every trade, transfer, and payment yourself. Advisory fees are billed by direct invoice — never auto-debited.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="reveal">
+        <div class="governance-band">
+          <div class="section-header" style="margin-bottom:0;">
+            <p class="section-eyebrow">Regulatory &amp; Legal Standards</p>
+            <h2 class="section-title">Built Around Azalea Isles Law</h2>
+            <p class="section-sub">
+              Our governance, disclosures, and written agreements are structured to meet statutory standards from day one.
+            </p>
+          </div>
+          <div class="governance-grid">
+            <div class="gov-item">
+              <div class="gov-code">FSA s.3(o), s.20–21</div>
+              <h4>Financial Services Act</h4>
+              <p>Non-bank status disclosed plainly, full fee transparency, risk warnings, and strict client data privacy.</p>
+            </div>
+            <div class="gov-item">
+              <div class="gov-code">MCA s.3(e)</div>
+              <h4>Modern Contracts Act</h4>
+              <p>Plain-language agreements with no hidden terms, no liability caps, and unrestricted access to the District Court.</p>
+            </div>
+            <div class="gov-item">
+              <div class="gov-code">Taxation Act</div>
+              <h4>Taxation Framework</h4>
+              <p>Planning estimates covering weekly balance brackets, property schedules, sales tax, and sub-account fees.</p>
+            </div>
+            <div class="gov-item">
+              <div class="gov-code">RRA Compliance</div>
+              <h4>Rental Regulations</h4>
+              <p>Compliant lease documentation, posted property rules, and proper 30-day statutory notice tracking.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="reveal">
         <div class="risk-box">
           <h3>Important Notice &amp; Risk Disclosure <span class="citation">FSA s.3(o), s.20(g)</span></h3>
           <ul class="clean-list">
@@ -94,10 +276,10 @@
       <div class="footer-grid">
         <div>
           <h4>Safran Wealth Management Ltd</h4>
-          <p>Independent wealth management and advisory services in the Azalea Isles. We never hold client funds.</p>
+          <p>Independent wealth management, tax planning, and property advisory in the Azalea Isles. We never hold client funds.</p>
         </div>
         <div>
-          <h4>Pages</h4>
+          <h4>Advisory</h4>
           <ul>
             <li><a href="services.html">Services</a></li>
             <li><a href="custody.html">How Custody Works</a></li>
@@ -109,12 +291,20 @@
           <ul>
             <li><a href="complaints.html">Complaints Procedure</a></li>
             <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="apply.html">How to Enquire</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Access</h4>
+          <ul>
+            <li><a href="https://swm-cityrp-backend.swm-cityrp-worker.workers.dev/portal/">Client Portal</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        Registration with the Ministry of Economic Affairs pending. We are not a bank and do not accept deposits.
+        <span>Registration with the Ministry of Economic Affairs pending. We are not a bank and do not accept deposits.</span>
+        <span>Azalea Isles · Non-Custodial Wealth Advisory</span>
       </div>
     </div>
   </footer>

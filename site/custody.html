@@ -8,16 +8,23 @@
 </head>
 <body>
   <div class="status-bar">
-    <strong>Registration Status:</strong> Registration with the Ministry of Economic Affairs pending — not yet accepting clients.
+    <span class="status-dot" aria-hidden="true"></span>
+    <span><strong>Registration Status:</strong> Registration with the Ministry of Economic Affairs pending — not yet accepting clients.</span>
   </div>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark">SW</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="3" y="3" width="26" height="26" rx="4" stroke-opacity="0.35"/>
+            <path d="M9 11.5C9 9.8 10.6 9 12.2 9c1.5 0 2.6.6 3.1 1.5M9 20.5c.6 1 1.7 1.5 3.1 1.5 1.7 0 3.2-.9 3.2-2.6 0-1.6-1.3-2.2-3.2-2.8-1.9-.6-3.1-1.3-3.1-2.8" stroke="#ece7de" stroke-width="1.35" stroke-linecap="round"/>
+            <path d="M17.5 9.5L19.4 22l2.1-8.5 2.1 8.5 1.9-12.5" stroke="#8fb0d4" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
         <span>
           <span class="brand-name">Safran Wealth Management</span>
-          <span class="brand-sub">Azalea Isles</span>
+          <span class="brand-sub">Azalea Isles · Private Advisory</span>
         </span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
@@ -29,12 +36,14 @@
         <li><a href="complaints.html">Complaints</a></li>
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="contact.html">Contact</a></li>
+        <li><a class="nav-portal-btn" href="https://swm-cityrp-backend.swm-cityrp-worker.workers.dev/portal/">Client Portal →</a></li>
       </ul>
     </div>
   </header>
 
   <section class="page-header">
     <div class="container">
+      <p class="page-eyebrow">Safeguards &amp; Architecture</p>
       <h1>How Custody Works</h1>
       <p>Our core safeguard: Safran Wealth Management cannot withdraw, send, or transfer your money.</p>
     </div>
@@ -43,37 +52,46 @@
   <main>
     <div class="container">
       <div class="custody-callout-light">
-        <strong>We never hold your money.</strong> Your funds stay in an account you own; we only get read-only access,
-        which you can remove at any time.
+        <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        <div>
+          <strong>We never hold your money.</strong> Your funds stay in an account you own; we only get read-only access,
+          which you can remove at any time.
+        </div>
       </div>
 
-      <section>
-        <h2 class="section-title">How Client-Owned Custody Works</h2>
+      <section class="reveal">
+        <div class="section-header">
+          <p class="section-eyebrow">Four-Part Safeguard</p>
+          <h2 class="section-title">How Client-Owned Custody Works</h2>
+        </div>
         <div class="grid-2">
-          <article class="card card-accent">
-            <span class="step-num">Step 1</span>
+          <article class="card card-accent card-interactive">
+            <span class="step-num">Step 01</span>
             <h3>Your Account Stays Owned by You</h3>
             <p>Your funds remain in a sub-account inside an in-game corporation that <strong>you</strong> own (for example, <code>SWM-Managed</code>). Because you own the account, your money never enters Safran Wealth Management's accounts.</p>
           </article>
-          <article class="card card-accent">
-            <span class="step-num">Step 2</span>
+          <article class="card card-accent card-interactive">
+            <span class="step-num">Step 02</span>
             <h3>Read-Only API Access Only</h3>
             <p>You grant our application read-only CityRP OAuth scopes (<code>*.get</code> scopes only). We can view balances and transactions to prepare your statements and tax estimates, and you can revoke access at any time.</p>
           </article>
-          <article class="card card-accent">
-            <span class="step-num">Step 3</span>
+          <article class="card card-accent card-interactive">
+            <span class="step-num">Step 03</span>
             <h3>You Execute Every Payment &amp; Trade</h3>
             <p>No software or staff member at Safran Wealth Management can withdraw, send, or transfer your money. Whenever you decide to act on advice, you execute the payment or trade yourself.</p>
           </article>
-          <article class="card card-accent">
-            <span class="step-num">Step 4</span>
+          <article class="card card-accent card-interactive">
+            <span class="step-num">Step 04</span>
             <h3>Your Plots Stay in Your Name</h3>
             <p>Managed real estate remains titled in your name under a Property Management Agreement. Rent goes to your account. Title only moves if you sign a separate Plot Transfer Agreement.</p>
           </article>
         </div>
       </section>
 
-      <section>
+      <section class="reveal">
         <div class="risk-box">
           <h3>Why We Built It This Way <span class="citation">FSA s.2(b)–(d), s.3(a), s.3(o)</span></h3>
           <p style="margin:0;">
@@ -88,8 +106,38 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom" style="border-top:none;padding-top:0;">
-        Safran Wealth Management Ltd · Registration with the Ministry of Economic Affairs pending. We are not a bank and do not accept deposits.
+      <div class="footer-grid">
+        <div>
+          <h4>Safran Wealth Management Ltd</h4>
+          <p>Independent wealth management, tax planning, and property advisory in the Azalea Isles. We never hold client funds.</p>
+        </div>
+        <div>
+          <h4>Advisory</h4>
+          <ul>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="custody.html">How Custody Works</a></li>
+            <li><a href="fees.html">Fees &amp; Disclosures</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Governance</h4>
+          <ul>
+            <li><a href="complaints.html">Complaints Procedure</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="apply.html">How to Enquire</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Access</h4>
+          <ul>
+            <li><a href="https://swm-cityrp-backend.swm-cityrp-worker.workers.dev/portal/">Client Portal</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Registration with the Ministry of Economic Affairs pending. We are not a bank and do not accept deposits.</span>
+        <span>Azalea Isles · Non-Custodial Wealth Advisory</span>
       </div>
     </div>
   </footer>
