@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Cloudflare Worker backend for Safran Wealth Management: read-only CityRP OAuth sign-up, scheduled sync, invoice watcher, and Console export (SPEC §11).",
   "scripts": {
-    "test": "node --test test/security.test.js",
+    "test": "node --test test/security.test.js test/portal.test.js",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"
   },

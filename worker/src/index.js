@@ -1,6 +1,8 @@
 import { buildAuthorizeUrl, exchangeOAuthCode, cityrpGet } from './oauth.js';
 import { decryptToken, buildBasicAuth, assertReadOnlyScopes } from './security.js';
 import { InvoiceWatcherDO } from './invoiceWatcher.js';
+import { createSession, readCookie } from './sessions.js';
+import { handlePortalApi, handleAdminImport, renderAdminUploadPage, PORTAL_CSP } from './portalApi.js';
 
 export { InvoiceWatcherDO };
 
@@ -73,8 +75,9 @@ export default {
       });
     }
 
-    // 1. Start CityRP Read-Only OAuth Sign-Up (SPEC §11.1)
+    // 1. Start CityRP Read-Only OAuth Sign-Up or Portal Login (SPEC §11.1, portal/API_CONTRACT.md)
     if (request.method === 'GET' && url.pathname === '/api/oauth/start') {
+      const mode = url.searchParams.get('mode') === 'login' ? 'login' : 'signup';
       const state = crypto.randomUUID();
       const authorizeUrl = buildAuthorizeUrl({
         appId: env.CITYRP_APP_ID,
@@ -86,19 +89,19 @@ export default {
         status: 302,
         headers: {
           Location: authorizeUrl,
-          'Set-Cookie': `swm_oauth_state=${state}; HttpOnly; Secure; SameSite=Lax; Max-Age=600; Path=/api/oauth/callback`,
+          'Set-Cookie': `swm_oauth_state=${state}:${mode}; HttpOnly; Secure; SameSite=Lax; Max-Age=600; Path=/api/oauth/callback`,
         },
       });
     }
 
-    // 2. OAuth Callback -> verify state -> exchange code -> store encrypted token -> redirect to apply.html?status=pending
+    // 2. OAuth Callback -> verify state -> exchange code -> login session OR pending signup
     if (request.method === 'GET' && url.pathname === '/api/oauth/callback') {
       const code = url.searchParams.get('client_secret');
       const state = url.searchParams.get('state');
-      const cookie = request.headers.get('Cookie') || '';
-      const cookieMatch = cookie.match(/swm_oauth_state=([^;]+)/);
+      const cookieVal = readCookie(request, 'swm_oauth_state') || '';
+      const [expectedState, mode] = cookieVal.split(':');
 
-      if (!code || !state || !cookieMatch || cookieMatch[1] !== state) {
+      if (!code || !state || !expectedState || expectedState !== state) {
         return jsonResponse({ error: 'Invalid or expired OAuth state.' }, 400);
       }
 
@@ -121,8 +124,12 @@ export default {
         // Fallback to UUID if player lookup is unavailable
       }
 
+      const existing = await env.DB.prepare('SELECT id FROM clients WHERE mc_uuid = ?1')
+        .bind(result.minecraft_uuid)
+        .first();
+
       const today = new Date().toISOString().slice(0, 10);
-      const clientId = `cl-${result.minecraft_uuid.slice(0, 8)}`;
+      const clientId = existing?.id || `cl-${result.minecraft_uuid.slice(0, 8)}`;
 
       await env.DB.prepare(
         `INSERT INTO clients (id, mc_uuid, mc_username, display_name, status, oauth_read_access, created)
@@ -147,14 +154,57 @@ export default {
         )
         .run();
 
+      const clearOAuthCookie = 'swm_oauth_state=; HttpOnly; Secure; SameSite=Lax; Max-Age=0; Path=/api/oauth/callback';
+
+      // Login mode for existing client -> set HttpOnly swm_session cookie & redirect to /portal/
+      if (mode === 'login' && existing?.id) {
+        const { cookieHeader } = await createSession(env.DB, existing.id);
+        const headers = new Headers({ Location: '/portal/' });
+        headers.append('Set-Cookie', clearOAuthCookie);
+        headers.append('Set-Cookie', cookieHeader);
+        return new Response(null, { status: 302, headers });
+      }
+
       const siteBase = String(env.PUBLIC_SITE_URL || 'https://itsakkconceptual.github.io/safran-wealth-management').replace(/\/+$/, '');
       return new Response(null, {
         status: 302,
         headers: {
           Location: `${siteBase}/apply.html?status=pending`,
-          'Set-Cookie': 'swm_oauth_state=; HttpOnly; Secure; SameSite=Lax; Max-Age=0; Path=/api/oauth/callback',
+          'Set-Cookie': clearOAuthCookie,
         },
       });
+    }
+
+    // 2b. Client Portal read-only endpoints (/api/me*, /api/logout)
+    const portalResp = await handlePortalApi(request, env, url);
+    if (portalResp) return portalResp;
+
+    // 2c. Owner Console Backup import (POST /api/admin/import) & upload page (GET /admin/)
+    if (request.method === 'POST' && url.pathname === '/api/admin/import') {
+      if (!isOwnerAuthorized(request, env)) {
+        return jsonResponse({ error: 'Unauthorized' }, 401);
+      }
+      return handleAdminImport(request, env);
+    }
+
+    if (request.method === 'GET' && (url.pathname === '/admin' || url.pathname === '/admin/')) {
+      return renderAdminUploadPage();
+    }
+
+    // 2d. Serve portal/public/ static assets at /portal/* with strict CSP
+    if (request.method === 'GET' && (url.pathname === '/portal' || url.pathname.startsWith('/portal/'))) {
+      if (url.pathname === '/portal') {
+        return new Response(null, { status: 302, headers: { Location: '/portal/' } });
+      }
+      if (env.ASSETS) {
+        const stripped = url.pathname.slice('/portal'.length) || '/';
+        const assetUrl = new URL(stripped, url.origin);
+        const assetRes = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: 'GET', headers: request.headers }));
+        const headers = new Headers(assetRes.headers);
+        headers.set('Content-Security-Policy', PORTAL_CSP);
+        headers.set('X-Content-Type-Options', 'nosniff');
+        return new Response(assetRes.body, { status: assetRes.status, headers });
+      }
     }
 
     // 3. Owner-only "Export for Console" JSON (SPEC §9 & §11.5 — includes invoices)

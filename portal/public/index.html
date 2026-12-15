@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Portal · Safran Wealth Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div><h1>Safran Wealth Management</h1><div class="sub">Client portal · view only · we never hold or move your money</div></div>
+    <div class="row" id="who"></div>
+  </div>
+  <nav class="wrap" id="nav" hidden>
+    <a href="#overview">Overview</a><a href="#accounts">Accounts</a><a href="#income">Income</a><a href="#property">Property</a><a href="#taxes">Taxes</a><a href="#invoices">Invoices</a><a href="#documents">Documents</a>
+  </nav>
+</header>
+<main class="wrap" id="view"><div class="empty">Loading your portal…</div></main>
+<footer class="wrap small mute">Safran Wealth Management Ltd is not a bank and does not accept deposits. Your money stays in accounts you own; we only have read-only access, which you can remove at any time. Investments can lose value. Complaints: we reply within 7 days and give a final answer within 30, and you may go to the District Court at any time.</footer>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="templates.js"></script>
+<script src="portal.js"></script>
+</body>
+</html>

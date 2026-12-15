@@ -18,6 +18,11 @@ binding = "DB"
 database_name = "swm-db"
 database_id = "c17ceddf-31a9-42fc-8ed2-55923cda4f0d"
 
+[assets]
+directory = "../portal/public"
+binding = "ASSETS"
+run_worker_first = true
+
 # Phase 2B (not active yet — uncomment when wiring live WebSocket listener):
 # [[durable_objects.bindings]]
 # name = "INVOICE_WATCHER"
