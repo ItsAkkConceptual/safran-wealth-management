@@ -1,0 +1,32 @@
+name = "swm-cityrp-backend"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+CITYRP_APP_ID = "1572093847784128562"
+CITYRP_REDIRECT_URI = "https://swm-cityrp-backend.<your-subdomain>.workers.dev/api/oauth/callback"
+SAFRAN_CORP_NAME = "SafranWM"
+REQUESTED_SCOPES = "corp.player.info.get,corp.info.get,realty.player.info.get,realty.plot.info.get"
+
+# Run per-client read-only refresh every 6 hours (SPEC §11.2)
+[triggers]
+crons = ["0 */6 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "swm-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[[durable_objects.bindings]]
+name = "INVOICE_WATCHER"
+class_name = "InvoiceWatcherDO"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["InvoiceWatcherDO"]
+
+# Secrets (NEVER put values here — set via `wrangler secret put`):
+# - CITYRP_APP_TOKEN      (owner's crp_... app token)
+# - CITYRP_OWNER_UUID     (owner's Minecraft UUID)
+# - TOKEN_ENCRYPTION_KEY  (32-byte base64 key for AES-256-GCM token encryption)
+# - OWNER_ADMIN_KEY       (random bearer secret for owner-only Console export endpoint)
