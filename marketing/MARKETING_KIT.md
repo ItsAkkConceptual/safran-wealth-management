@@ -60,7 +60,7 @@ Structured financial reporting, tax planning, and property administration for ci
 
 Website & Fee Schedule: https://itsakkconceptual.github.io/safran-wealth-management/
 Client Portal: https://swm-cityrp-backend.swm-cityrp-worker.workers.dev/portal/
-Enquiries: Discord `[ADD DISCORD LINK]` or `/mail Robidemon2`
+Enquiries: Discord `itsallconceptual` or `/mail Robidemon2`
 
 *Disclosure (FSA s.3(o), s.20(g)): Safran Wealth Management Ltd is a registered non-bank wealth-management company. We are not a bank and do not accept deposits. Investments can lose value, including the money you put in.*
 ```

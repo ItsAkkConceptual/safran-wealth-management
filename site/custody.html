@@ -91,6 +91,39 @@
         </div>
       </section>
 
+      <section class="flow-panel reveal">
+        <div class="section-header" style="margin-bottom:0;">
+          <p class="section-eyebrow">Architecture Flowchart</p>
+          <h2 class="section-title">How Data Moves (While Your Money Never Does)</h2>
+          <p class="section-sub">Technical separation between client-owned accounts and Safran's read-only advisory tools.</p>
+        </div>
+        <div class="process-flow" role="list" aria-label="Non-Custodial Data Flowchart">
+          <div class="pf-step pf-pos" role="listitem">
+            <span class="pf-num">Client-Owned</span>
+            <div class="pf-title">Your Corp Sub-Account</div>
+            <div class="pf-desc">100% owned by you (e.g. <code>SWM-Managed</code>). Plots stay titled in your name.</div>
+          </div>
+          <div class="pf-arrow" aria-hidden="true">→</div>
+          <div class="pf-step pf-accent" role="listitem">
+            <span class="pf-num">Read-Only API</span>
+            <div class="pf-title">CityRP <code>.get</code> OAuth</div>
+            <div class="pf-desc">Encrypted read-only token; zero write, send, or withdraw scopes. Revocable anytime.</div>
+          </div>
+          <div class="pf-arrow" aria-hidden="true">→</div>
+          <div class="pf-step" role="listitem">
+            <span class="pf-num">Safran Advisory</span>
+            <div class="pf-title">Statements &amp; Tax Plan</div>
+            <div class="pf-desc">Automated 6h refresh builds your statements, tax estimates, and written advice.</div>
+          </div>
+          <div class="pf-arrow" aria-hidden="true">→</div>
+          <div class="pf-step pf-pos" role="listitem">
+            <span class="pf-num">Client Execution</span>
+            <div class="pf-title">You Decide &amp; Act</div>
+            <div class="pf-desc">You execute every trade, rent collection, or payment yourself. Fees are direct-invoiced.</div>
+          </div>
+        </div>
+      </section>
+
       <section class="reveal">
         <div class="risk-box">
           <h3>Why We Built It This Way <span class="citation">FSA s.2(b)–(d), s.3(a), s.3(o)</span></h3>

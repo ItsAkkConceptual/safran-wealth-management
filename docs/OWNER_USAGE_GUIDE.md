@@ -61,7 +61,7 @@ Verify all 4 names appear (values are never shown):
 ## 3. Day-to-Day Client Workflow
 
 ### Onboarding a New Client
-1. **Enquiry:** Client contacts you on Discord or in game via `/mail Robidemon2`.
+1. **Enquiry:** Client contacts you on Discord (`itsallconceptual`) or in game via `/mail Robidemon2`.
 2. **Disclosures First (FSA s.20):** Send them the **Client Disclosure**, **Fee Schedule** (`$1,000/month + 12% of net gains above high-water mark`), **Complaints Procedure**, and **Privacy Policy**, plus the **Client Profile & Risk Questionnaire**.
 3. **Written Agreement (MCA):** Generate and sign the Investment Advisory Agreement (and Property Management Agreement if managing plots) from your SWM Console.
 4. **Client Custody Setup:** Client creates a sub-account inside a corporation **they own** (e.g., `SWM-Managed`). Never ask a client to send investment funds to SafranWM.
@@ -116,3 +116,35 @@ node --test test/security.test.js test/portal.test.js
 5. **Complaints SLAs** — log same day, written update within **7 days**, final written response within **30 days**, and never block access to the District Court (FSA s.20(k); MCA s.3(e)).
 6. **Data breach reporting** — report any client data exposure to the Bank of Azalea and MEA within **24 hours** and notify affected clients (FSA s.21).
 7. **Secrets hygiene** — never commit `.env`, `data/exports/`, `crp_...`, `crpoa_...`, or `OWNER_ADMIN_KEY` to Git or paste them in chat.
+
+
+---
+
+## 6. Visual Process Flowcharts
+
+### A. Client Onboarding Process
+```mermaid
+flowchart LR
+  A["1. Enquiry<br/>Discord: itsallconceptual<br/>/mail Robidemon2"] --> B["2. Disclosures & Fees<br/>$1,000/mo + 12% gains"]
+  B --> C["3. Written Agreement<br/>& Risk Questionnaire"]
+  C --> D["4. Read-Only CityRP<br/>OAuth (.get scopes)"]
+  D --> E["5. Owner Approves in /admin/<br/>Client Logs into /portal/"]
+```
+
+### B. Non-Custodial Custody & Data Flow
+```mermaid
+flowchart LR
+  A["Client-Owned Corp<br/>(e.g. SWM-Managed)<br/>100% Client Custody"] -->|"Read-Only .get OAuth<br/>(Revocable Anytime)"| B["SWM Worker + D1<br/>6h Refresh & Reporting"]
+  B -->|"Statements & Advice"| C["Client Portal (/portal/)<br/>& Owner Console"]
+  C -->|"Client Decides"| D["Client Executes Trades<br/>& Pays Direct Invoice"]
+```
+
+### C. Monthly Billing & High-Water Mark Flow
+```mermaid
+flowchart LR
+  A["Month-End Valuation<br/>vs Prior High-Water Mark"] --> B{"Net Gain > $0?"}
+  B -->|"Yes"| C["Invoice = $1,000<br/>+ 12% of New Gain<br/>Update HWM"]
+  B -->|"No (Flat / Down)"| D["Invoice = $1,000<br/>($0 Performance Fee)<br/>Keep Prior HWM"]
+  C --> E["Issued in /admin/ -> Visible in /portal/<br/>Client Pays SafranWM Directly"]
+  D --> E
+```
