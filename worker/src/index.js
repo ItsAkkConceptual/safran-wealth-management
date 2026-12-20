@@ -1,5 +1,5 @@
 import { buildAuthorizeUrl, exchangeOAuthCode, cityrpGet } from './oauth.js';
-import { decryptToken, buildBasicAuth, assertReadOnlyScopes } from './security.js';
+import { decryptToken, buildBasicAuth, assertReadOnlyScopes, generatePkcePair } from './security.js';
 import { InvoiceWatcherDO } from './invoiceWatcher.js';
 import { createSession, readCookie } from './sessions.js';
 import { handlePortalApi, handleAdminImport, PORTAL_CSP } from './portalApi.js';
@@ -76,33 +76,35 @@ export default {
       });
     }
 
-    // 1. Start CityRP Read-Only OAuth Sign-Up or Portal Login (SPEC §11.1, portal/API_CONTRACT.md)
+    // 1. Start CityRP Read-Only OAuth 2.0 + S256 PKCE Sign-Up or Portal Login
     if (request.method === 'GET' && url.pathname === '/api/oauth/start') {
       const mode = url.searchParams.get('mode') === 'login' ? 'login' : 'signup';
       const state = crypto.randomUUID();
+      const { codeVerifier, codeChallenge } = await generatePkcePair();
       const authorizeUrl = buildAuthorizeUrl({
         appId: env.CITYRP_APP_ID,
         redirectUri: env.CITYRP_REDIRECT_URI,
         scopes: env.REQUESTED_SCOPES,
         state,
+        codeChallenge,
       });
       return new Response(null, {
         status: 302,
         headers: {
           Location: authorizeUrl,
-          'Set-Cookie': `swm_oauth_state=${state}:${mode}; HttpOnly; Secure; SameSite=Lax; Max-Age=600; Path=/api/oauth/callback`,
+          'Set-Cookie': `swm_oauth_state=${state}:${mode}:${codeVerifier}; HttpOnly; Secure; SameSite=Lax; Max-Age=600; Path=/api/oauth/callback`,
         },
       });
     }
 
-    // 2. OAuth Callback -> verify state -> exchange code -> login session OR pending signup
+    // 2. OAuth Callback -> verify state + PKCE -> exchange code -> login session OR pending signup
     if (request.method === 'GET' && url.pathname === '/api/oauth/callback') {
-      const code = url.searchParams.get('client_secret');
+      const code = url.searchParams.get('client_secret') || url.searchParams.get('code');
       const state = url.searchParams.get('state');
       const cookieVal = readCookie(request, 'swm_oauth_state') || '';
-      const [expectedState, mode] = cookieVal.split(':');
+      const [expectedState, mode, codeVerifier] = cookieVal.split(':');
 
-      if (!code || !state || !expectedState || expectedState !== state) {
+      if (!code || !state || !expectedState || expectedState !== state || !codeVerifier) {
         return jsonResponse({ error: 'Invalid or expired OAuth state.' }, 400);
       }
 
@@ -119,6 +121,8 @@ export default {
           clientSecret: code,
           appId: env.CITYRP_APP_ID,
           appToken: env.CITYRP_APP_TOKEN,
+          redirectUri: env.CITYRP_REDIRECT_URI,
+          codeVerifier,
           encryptionKeyB64: env.TOKEN_ENCRYPTION_KEY,
         });
       } catch (err) {

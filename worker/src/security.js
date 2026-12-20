@@ -36,7 +36,24 @@ export const ALLOWED_BASES = Object.freeze({
   cityrealty: 'https://api.cityrp.org/cityrealty',
 });
 
-export const OAUTH_TOKEN_URL = 'https://api.cityrp.org/auth/token';
+export const OAUTH_TOKEN_URL = 'https://cityrp.org/oauth/token';
+
+function toBase64Url(bytes) {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+/**
+ * Generates an RFC 7636 S256 PKCE pair (64-char unreserved code_verifier + SHA-256 base64url code_challenge).
+ */
+export async function generatePkcePair() {
+  const bytes = crypto.getRandomValues(new Uint8Array(48));
+  const codeVerifier = toBase64Url(bytes);
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(codeVerifier));
+  const codeChallenge = toBase64Url(new Uint8Array(digest));
+  return { codeVerifier, codeChallenge };
+}
 
 export class ReadOnlyViolationError extends Error {
   constructor(message) {

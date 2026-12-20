@@ -26,23 +26,27 @@ test('refuses any non-.get OAuth scope before redirect or storage', () => {
   assert.equal(ok.length, 4);
 });
 
-test('buildAuthorizeUrl builds CityRP consent URL for read-only scopes and rejects writes', () => {
+test('buildAuthorizeUrl builds CityRP S256 PKCE consent URL for read-only scopes and rejects writes', () => {
   const url = buildAuthorizeUrl({
-    appId: '1572093847784128562',
+    appId: '44',
     redirectUri: 'https://example.workers.dev/api/oauth/callback',
     scopes: 'corp.player.info.get,corp.info.get',
     state: 'csrf-123',
+    codeChallenge: 'pkce-challenge-abc',
   });
-  assert.ok(url.startsWith('https://dashboard.cityrp.org/authorize?'));
+  assert.ok(url.startsWith('https://cityrp.org/authorize?'));
   assert.ok(url.includes('state=csrf-123'));
+  assert.ok(url.includes('code_challenge=pkce-challenge-abc'));
+  assert.ok(url.includes('code_challenge_method=S256'));
 
   assert.throws(
     () =>
       buildAuthorizeUrl({
-        appId: '1572093847784128562',
+        appId: '44',
         redirectUri: 'https://example.workers.dev/api/oauth/callback',
         scopes: 'corp.account.create',
         state: 'csrf-123',
+        codeChallenge: 'pkce-challenge-abc',
       }),
     ReadOnlyViolationError
   );

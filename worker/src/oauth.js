@@ -6,26 +6,32 @@ import {
 } from './security.js';
 
 /**
- * Builds the CityRP OAuth 2.0 consent URL after verifying all scopes are strictly `.get`.
+ * Builds the CityRP OAuth 2.0 + S256 PKCE consent URL after verifying all scopes are strictly `.get`.
  */
-export function buildAuthorizeUrl({ appId, redirectUri, scopes, state }) {
+export function buildAuthorizeUrl({ appId, redirectUri, scopes, state, codeChallenge }) {
   const safeScopes = assertReadOnlyScopes(scopes);
-  const url = new URL('https://dashboard.cityrp.org/authorize');
+  const url = new URL('https://cityrp.org/authorize');
   url.searchParams.set('app_id', String(appId));
   url.searchParams.set('redirect_uri', String(redirectUri));
   url.searchParams.set('scopes', safeScopes.join(','));
+  if (codeChallenge) {
+    url.searchParams.set('code_challenge', String(codeChallenge));
+    url.searchParams.set('code_challenge_method', 'S256');
+  }
   url.searchParams.set('state', String(state));
   return url.toString();
 }
 
 /**
- * Exchanges a one-time OAuth `client_secret` code via the ONLY permitted POST (`POST /auth/token`),
- * validates the granted scopes are strictly `.get`, and encrypts the resulting `crpoa_...` token.
+ * Exchanges a one-time OAuth `client_secret` code via the ONLY permitted POST (`POST https://cityrp.org/oauth/token`)
+ * with S256 PKCE `code_verifier`, validates the granted scopes are strictly `.get`, and encrypts `crpoa_...`.
  */
 export async function exchangeOAuthCode({
   clientSecret,
   appId,
   appToken,
+  redirectUri,
+  codeVerifier,
   encryptionKeyB64,
   fetchImpl = globalThis.fetch,
 }) {
@@ -35,20 +41,22 @@ export async function exchangeOAuthCode({
     endpointPath: '/token',
   });
 
-  const body = new URLSearchParams({
+  const payload = {
     grant_type: 'authorization_code',
-    client_secret: String(clientSecret),
     app_id: String(appId),
     token: String(appToken),
-  });
+    client_secret: String(clientSecret),
+    redirect_uri: String(redirectUri),
+    code_verifier: String(codeVerifier),
+  };
 
   const res = await fetchImpl(url, {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/x-www-form-urlencoded',
+      'Content-Type': 'application/json',
       Accept: 'application/json',
     },
-    body: body.toString(),
+    body: JSON.stringify(payload),
   });
 
   if (!res.ok) {
@@ -56,7 +64,7 @@ export async function exchangeOAuthCode({
   }
 
   const data = await res.json();
-  const grantedScopes = assertReadOnlyScopes(data.scope);
+  const grantedScopes = data.scope ? assertReadOnlyScopes(data.scope) : [];
   if (!data.token || !data.minecraft_uuid) {
     throw new Error('OAuth response missing token or minecraft_uuid.');
   }
