@@ -2,7 +2,8 @@ import { buildAuthorizeUrl, exchangeOAuthCode, cityrpGet } from './oauth.js';
 import { decryptToken, buildBasicAuth, assertReadOnlyScopes } from './security.js';
 import { InvoiceWatcherDO } from './invoiceWatcher.js';
 import { createSession, readCookie } from './sessions.js';
-import { handlePortalApi, handleAdminImport, renderAdminUploadPage, PORTAL_CSP } from './portalApi.js';
+import { handlePortalApi, handleAdminImport, PORTAL_CSP } from './portalApi.js';
+import { handleAdminApi, renderAdminAreaPage } from './adminArea.js';
 
 export { InvoiceWatcherDO };
 
@@ -194,7 +195,7 @@ export default {
     const portalResp = await handlePortalApi(request, env, url);
     if (portalResp) return portalResp;
 
-    // 2c. Owner Console Backup import (POST /api/admin/import) & upload page (GET /admin/)
+    // 2c. Owner Admin Account Area (/admin/, /api/admin/*)
     if (request.method === 'POST' && url.pathname === '/api/admin/import') {
       if (!isOwnerAuthorized(request, env)) {
         return jsonResponse({ error: 'Unauthorized' }, 401);
@@ -202,8 +203,16 @@ export default {
       return handleAdminImport(request, env);
     }
 
+    if (url.pathname.startsWith('/api/admin/') && url.pathname !== '/api/admin/export-console') {
+      if (!isOwnerAuthorized(request, env)) {
+        return jsonResponse({ error: 'Unauthorized' }, 401);
+      }
+      const adminResp = await handleAdminApi(request, env, url);
+      if (adminResp) return adminResp;
+    }
+
     if (request.method === 'GET' && (url.pathname === '/admin' || url.pathname === '/admin/')) {
-      return renderAdminUploadPage();
+      return renderAdminAreaPage(env.PUBLIC_SITE_URL);
     }
 
     // 2d. Serve portal/public/ static assets at /portal/* with strict CSP

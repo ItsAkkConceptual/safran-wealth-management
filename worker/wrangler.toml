@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 [vars]
 CITYRP_APP_ID = "44"
 CITYRP_REDIRECT_URI = "https://swm-cityrp-backend.swm-cityrp-worker.workers.dev/api/oauth/callback"
-PUBLIC_SITE_URL = "https://itsakkconceptual.github.io/safran-wealth-management"
+PUBLIC_SITE_URL = "https://safranwealth.swm-cityrp-worker.workers.dev"
 SAFRAN_CORP_NAME = "SafranWM"
 REQUESTED_SCOPES = "corp.player.info.get,corp.info.get,corp.accounts.get,corp.account_transactions.get,corp.transactions.get,corp.stocks.get"
 

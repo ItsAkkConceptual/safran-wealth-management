@@ -234,3 +234,27 @@ test('POST /api/admin/import enforces owner auth, upserts data, and ignores comp
   assert.equal(resJson.imported.documents, 1);
   assert.equal(resJson.imported.invoices, 1);
 });
+
+
+test('Owner Admin Area (/api/admin/*) strictly requires Bearer OWNER_ADMIN_KEY and serves /admin/', async () => {
+  const db = createMockD1();
+  const env = { DB: db, OWNER_ADMIN_KEY: 'owner-secret-xyz', PUBLIC_SITE_URL: 'https://safranwealth.pages.dev' };
+
+  // Unauthenticated admin API calls must return 401
+  for (const [method, path] of [
+    ['GET', '/api/admin/overview'],
+    ['POST', '/api/admin/clients/cl-alice/status'],
+    ['POST', '/api/admin/invoices'],
+    ['POST', '/api/admin/invoices/inv-a1/paid'],
+  ]) {
+    const res = await worker.fetch(new Request(`https://example.workers.dev${path}`, { method }), env);
+    assert.equal(res.status, 401, `${method} ${path} must return 401 without Bearer key`);
+  }
+
+  // /admin/ renders the sign-in gated HTML shell
+  const page = await worker.fetch(new Request('https://example.workers.dev/admin/'), env);
+  assert.equal(page.status, 200);
+  const html = await page.text();
+  assert.ok(html.includes('Admin Account Sign-In'));
+  assert.ok(!html.includes('Alice'), 'unauthenticated /admin/ shell must not embed client data');
+});
