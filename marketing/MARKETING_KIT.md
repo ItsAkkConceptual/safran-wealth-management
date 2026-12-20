@@ -2,7 +2,7 @@
 
 All copy and visual assets in this folder follow [`docs/compliance/SITE_COPY_RULES.md`](../docs/compliance/SITE_COPY_RULES.md) (FSA s.3(o), s.20(d), s.20(g), s.20(k), s.21; MCA s.3(e)).
 
-> **Before posting:** Confirm whether MEA registration is still pending (use **Section 2**) or approved (use **Section 3**). Never promise returns, never call SWM a bank, and never claim we hold or take deposits.
+> **Compliance check:** Safran Wealth Management Ltd is registered with the Ministry of Economic Affairs. Never promise returns, never call SWM a bank, and never claim we hold or take deposits.
 
 ---
 
@@ -15,35 +15,9 @@ All copy and visual assets in this folder follow [`docs/compliance/SITE_COPY_RUL
 
 ---
 
-## 2. Discord Announcement — Pre-Launch (MEA Registration Pending)
+## 2. Official Discord Announcement (MEA Registered — Live)
 
 Attach **`marketing/swm-discord-banner.jpg`** or **`marketing/swm-card-square.jpg`**:
-
-```markdown
-**Safran Wealth Management Ltd — Coming Soon to the Azalea Isles**
-
-Managing growing balances, corporate sub-accounts, real estate, and weekly taxes takes structure. **Safran Wealth Management** is an independent wealth, tax, and property advisory firm built around Azalea Isles law.
-
-**What we offer (upon MEA registration):**
-• **Portfolio & Income Reporting** — Clear, as-of dated statements across your own accounts, equities, and real estate.
-• **Taxation Act Planning** — Weekly balance tax, property tax, sales tax, and sub-account fee estimates.
-• **Property & Tenant Advisory** — Your plots stay in your own name; we help track tenants, leases, rent schedules, and Rental Regulations Act notices.
-• **Read-Only Client Portal** — View your statements, tax estimates, invoices, and documents in one place.
-
-**Our core safeguard:**
-We never hold your money. Your funds stay in an account you own; we only receive read-only access (`.get` scopes), which you can remove at any time.
-
-Website: https://itsakkconceptual.github.io/safran-wealth-management/
-In-game contact: `/mail Robidemon2`
-
-*Important Notice: Safran Wealth Management Ltd is not a bank and does not accept deposits. Registration with the Ministry of Economic Affairs is currently pending; we are not yet onboarding clients. Investments can lose value, including the money you put in.*
-```
-
----
-
-## 3. Discord Announcement — Post-Launch (USE ONLY AFTER MEA APPROVAL & FEE SCHEDULE PUBLISHED)
-
-> Do **not** post this version until MEA registration is approved and the full Fee Schedule is live on `fees.html`.
 
 ```markdown
 **Safran Wealth Management Ltd — Independent Wealth, Tax & Property Advisory**
@@ -51,14 +25,17 @@ In-game contact: `/mail Robidemon2`
 Structured financial reporting, tax planning, and property administration for citizens and corporations across the Azalea Isles — **while your assets stay in your own hands.**
 
 **Core Services:**
-• **Wealth & Income Reporting** — Consolidated statements across your own accounts, shares, and plots.
+• **Wealth & Income Reporting** — Consolidated, as-of dated statements across your own accounts, shares, and plots.
 • **Tax & Compliance Planning** — Clear weekly balance, property, and sales tax planning estimates.
 • **Property & Tenant Administration** — Lease documentation, rent tracking, and RRA notice tracking (plots stay titled in your name).
-• **Read-Only Client Portal** — Log in with CityRP to view statements, invoices, and agreements anytime.
+• **Read-Only Client Portal** — Log in with CityRP (`cityrp.org`) to view statements, invoices, and agreements anytime.
 
-**We never hold your money.** Your funds stay in an account you own; we only get read-only access, which you can remove at any time.
+**Transparent Pricing (FSA s.20(d)):**
+• **$1,000 / month** flat management fee + **12% of net gains** above your prior high-water mark ($0 performance fee when flat or down; $0 setup/exit fees). Direct invoice only — never auto-debited.
 
-Website & Fee Schedule: https://itsakkconceptual.github.io/safran-wealth-management/
+**We never hold your money.** Your funds stay in an account you own; we only get read-only access (`.get` scopes), which you can remove at any time.
+
+Website & Fee Schedule: https://safranwealth.swm-cityrp-worker.workers.dev/
 Client Portal: https://swm-cityrp-backend.swm-cityrp-worker.workers.dev/portal/
 Enquiries: Discord `itsallconceptual` or `/mail Robidemon2`
 
@@ -67,12 +44,12 @@ Enquiries: Discord `itsallconceptual` or `/mail Robidemon2`
 
 ---
 
-## 4. Short In-Game `/ad` & Directory Lines
+## 3. Short In-Game `/ad` & Directory Lines
 
-- **Pre-launch (MEA pending):**
-  `Safran Wealth Management — Independent wealth, tax & property advisory. We never hold your money (read-only access). Not a bank; MEA registration pending. /mail Robidemon2`
-- **Post-launch (after MEA approval):**
-  `Safran Wealth Management — Wealth reporting, tax planning & property advisory. Your funds stay in your own account (read-only access). Not a bank; investments can lose value. /mail Robidemon2`
+- **Standard `/ad`:**
+  `Safran Wealth Management — Wealth reporting, tax planning & property advisory ($1k/mo + 12% gains). Your funds stay in your own account (read-only access). Not a bank; investments can lose value. Discord: itsallconceptual | /mail Robidemon2`
+- **Short `/ad`:**
+  `Safran Wealth Management — Independent wealth, tax & property advisory. We never hold your money (read-only access). Not a bank. /mail Robidemon2`
 - **One-line tagline:**
   `Structured wealth, tax, and property advisory — while your assets stay in your hands.`
 

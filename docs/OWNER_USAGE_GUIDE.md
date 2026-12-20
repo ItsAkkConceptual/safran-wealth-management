@@ -47,14 +47,16 @@ Verify all 4 names appear (values are never shown):
    - `corp.transactions.get`
    - `corp.stocks.get`
 
-### C. Enable GitHub Pages (Public Website)
-1. Go to `https://github.com/ItsAkkConceptual/safran-wealth-management` → **Settings → Pages**.
-2. Set **Source** to **GitHub Actions** (repo must be public on a free GitHub plan).
-3. Every merge to `main` automatically publishes `site/` to `https://itsakkconceptual.github.io/safran-wealth-management/`.
+### C. Public Website Hosting (Live over Cloudflare HTTPS)
+- Live URL: `https://safranwealth.swm-cityrp-worker.workers.dev/` (deployed via `wrangler deploy` from `site/`).
+- To deploy any website edit:
+  ```powershell
+  cd C:\Users\Alessandro\Documents\safran-wealth-management\site
+  & "$env:LOCALAPPDATA\Programs\nodejs\npx.cmd" wrangler deploy
+  ```
 
-### D. File MEA Registration Packet
-1. Pay the `$1,000` MEA filing fee, add date & time to the application in `docs/mea/`, and submit the 6-PDF packet.
-2. **Only after MEA approves:** remove the "Registration with the Ministry of Economic Affairs pending" banner from `site/*.html` and switch from the pre-launch to post-launch copy in `marketing/MARKETING_KIT.md`.
+### D. MEA Registration Status
+- MEA registration is **complete** (`D-15`). All 8 pages on the public website and `marketing/MARKETING_KIT.md` reflect active registered status and the published `$1,000/month + 12% of net gains` Fee Schedule.
 
 ---
 
