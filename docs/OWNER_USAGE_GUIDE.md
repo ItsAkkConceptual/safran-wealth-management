@@ -8,7 +8,7 @@ A practical, step-by-step handbook for running **Safran Wealth Management Ltd** 
 
 | Component | Where It Lives | Who Uses It | Purpose |
 | --- | --- | --- | --- |
-| **Public Website** | `site/` → GitHub Pages | Everyone (prospective clients, regulators) | Explains services, non-custodial model, published Fee Schedule (`$2,000/mo + 12% of gains`), complaints, and privacy. Static HTML — stores **zero** client data. |
+| **Public Website** | `site/` → GitHub Pages | Everyone (prospective clients, regulators) | Explains services, non-custodial model, published Fee Schedule (`$1,000/mo + 12% of gains`), complaints, and privacy. Static HTML — stores **zero** client data. |
 | **Client Portal** | `portal/public/` served at `https://swm-cityrp-backend.swm-cityrp-worker.workers.dev/portal/` | Signed-in clients | Read-only client view of their own accounts, holdings, plots/tenants, ledger, tax estimates, invoices, and PDF documents. |
 | **Owner Upload Page** | `https://swm-cityrp-backend.swm-cityrp-worker.workers.dev/admin/` | **You only** (Bearer `OWNER_ADMIN_KEY`) | Upload your SWM Console Backup JSON to sync client profiles, invoices, tenants, and documents into the Client Portal. |
 | **SWM Console** | `console/` (private Claude-hosted app) | **You only** | Your private back-office: manage clients, generate contracts/agreements, issue invoices, log complaints/incidents, and export backups. |
@@ -62,7 +62,7 @@ Verify all 4 names appear (values are never shown):
 
 ### Onboarding a New Client
 1. **Enquiry:** Client contacts you on Discord or in game via `/mail Robidemon2`.
-2. **Disclosures First (FSA s.20):** Send them the **Client Disclosure**, **Fee Schedule** (`$2,000/month + 12% of net gains above high-water mark`), **Complaints Procedure**, and **Privacy Policy**, plus the **Client Profile & Risk Questionnaire**.
+2. **Disclosures First (FSA s.20):** Send them the **Client Disclosure**, **Fee Schedule** (`$1,000/month + 12% of net gains above high-water mark`), **Complaints Procedure**, and **Privacy Policy**, plus the **Client Profile & Risk Questionnaire**.
 3. **Written Agreement (MCA):** Generate and sign the Investment Advisory Agreement (and Property Management Agreement if managing plots) from your SWM Console.
 4. **Client Custody Setup:** Client creates a sub-account inside a corporation **they own** (e.g., `SWM-Managed`). Never ask a client to send investment funds to SafranWM.
 5. **Read-Only CityRP Link:** Client visits `https://swm-cityrp-backend.swm-cityrp-worker.workers.dev/api/oauth/start` (or clicks **Log in with CityRP** on `/portal/`) and approves the 6 read-only `.get` scopes.
@@ -70,10 +70,10 @@ Verify all 4 names appear (values are never shown):
    - *Privacy safeguard:* `/api/admin/import` automatically strips `complaints`, `incidents`, and `settings` so internal notes never reach the portal database.
 7. **Client Logs In:** Client opens `https://swm-cityrp-backend.swm-cityrp-worker.workers.dev/portal/`, clicks **Log in with CityRP**, and sees only their own accounts, plots, tax estimates, invoices, and documents.
 
-### Monthly Billing (`$2,000/mo + 12% of Net Gains`)
+### Monthly Billing (`$1,000/mo + 12% of Net Gains`)
 1. At month-end, check the client's net gain above their prior **high-water mark** (HWM) in the SWM Console.
-   - If net gain > `$0`: **Invoice = `$2,000` + `12% × net gain`**. Update HWM to the new peak value.
-   - If net gain ≤ `$0`: **Invoice = `$2,000`** (`$0` performance fee; HWM stays unchanged).
+   - If net gain > `$0`: **Invoice = `$1,000` + `12% × net gain`**. Update HWM to the new peak value.
+   - If net gain ≤ `$0`: **Invoice = `$1,000`** (`$0` performance fee; HWM stays unchanged).
 2. Create the invoice in the SWM Console (status `unpaid`), export Backup JSON, and upload it via `/admin/` so the client sees the invoice in `/portal/`.
 3. Client pays the invoice directly to `SafranWM` in game — **never auto-debit**.
 4. Mark the invoice `paid` in the Console and re-upload Backup JSON via `/admin/`.
@@ -112,7 +112,7 @@ node --test test/security.test.js test/portal.test.js
 1. **Never hold client funds** — funds stay in a client-owned account; we only use `.get` read-only scopes (FSA s.2–3).
 2. **Never call SWM a bank** or use "deposit" / "savings account" / "your account with us" (FSA s.3(o)).
 3. **Never promise or imply guaranteed returns** — always include *"Investments can lose value, including the money you put in."* (FSA s.20(g)).
-4. **Full fee transparency** — `$2,000/month + 12% of net gains` must be disclosed before signing; never raise fees mid-contract without written consent (FSA s.20(d)).
+4. **Full fee transparency** — `$1,000/month + 12% of net gains` must be disclosed before signing; never raise fees mid-contract without written consent (FSA s.20(d)).
 5. **Complaints SLAs** — log same day, written update within **7 days**, final written response within **30 days**, and never block access to the District Court (FSA s.20(k); MCA s.3(e)).
 6. **Data breach reporting** — report any client data exposure to the Bank of Azalea and MEA within **24 hours** and notify affected clients (FSA s.21).
 7. **Secrets hygiene** — never commit `.env`, `data/exports/`, `crp_...`, `crpoa_...`, or `OWNER_ADMIN_KEY` to Git or paste them in chat.
