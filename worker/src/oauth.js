@@ -10,7 +10,7 @@ import {
  */
 export function buildAuthorizeUrl({ appId, redirectUri, scopes, state }) {
   const safeScopes = assertReadOnlyScopes(scopes);
-  const url = new URL('https://cityrp.org/authorize');
+  const url = new URL('https://dashboard.cityrp.org/authorize');
   url.searchParams.set('app_id', String(appId));
   url.searchParams.set('redirect_uri', String(redirectUri));
   url.searchParams.set('scopes', safeScopes.join(','));
