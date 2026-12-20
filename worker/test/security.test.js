@@ -33,7 +33,7 @@ test('buildAuthorizeUrl builds CityRP consent URL for read-only scopes and rejec
     scopes: 'corp.player.info.get,corp.info.get',
     state: 'csrf-123',
   });
-  assert.ok(url.startsWith('https://dashboard.cityrp.org/authorize?'));
+  assert.ok(url.startsWith('https://cityrp.org/authorize?'));
   assert.ok(url.includes('state=csrf-123'));
 
   assert.throws(
